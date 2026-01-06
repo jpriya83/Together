@@ -1,0 +1,231 @@
+/* General */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Dancing Script', cursive;
+}
+
+body {
+    overflow-x: hidden;
+    background: #ffffff;
+    color: #333;
+}
+
+/* Sections */
+.section {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px 20px;
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+}
+
+/* PART 1 */
+.section1 {
+    background: linear-gradient(160deg, #fffaf0, #ffeef8);
+    color: #ff6f91;
+    overflow: hidden;
+}
+
+.section1 h1 {
+    font-size: 3em;
+    margin-bottom: 20px;
+}
+
+.section1 p {
+    font-size: 1.5em;
+    animation: fadeIn 2s 1s ease forwards;
+}
+
+/* Heart animation */
+.hearts {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: pink;
+    transform: rotate(45deg);
+    animation: float 6s linear infinite;
+}
+
+.heart:before,
+.heart:after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: pink;
+    border-radius: 50%;
+}
+
+.heart:before {
+    top: -10px;
+    left: 0;
+}
+
+.heart:after {
+    left: 10px;
+    top: 0;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0) rotate(45deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-1000px) rotate(45deg);
+        opacity: 0;
+    }
+}
+
+/* PART 2: Cards Gallery */
+.section2 {
+    background: #fffdfd;
+    flex-direction: column;
+    padding: 60px 20px;
+}
+
+.section2 h2 {
+    margin-bottom: 40px;
+    font-size: 2.5em;
+    color: #ff6f91;
+}
+
+.cards-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, auto);
+    gap: 25px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.card {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+    background: #fff;
+}
+
+.card img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+.card:hover img {
+    transform: scale(1.1) rotate(2deg);
+    filter: brightness(1.1);
+}
+
+.card:hover {
+    box-shadow: 0 20px 30px rgba(255, 111, 145, 0.2);
+}
+
+.overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 15px;
+    background: rgba(255, 111, 145, 0.6);
+    color: white;
+    font-size: 1.2em;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.card:hover .overlay {
+    opacity: 1;
+}
+
+/* PART 3 & 4: Cards with hearts */
+.card-box {
+    position: relative;
+    background: #fff0f5;
+    border-radius: 25px;
+    padding: 40px 30px;
+    max-width: 700px;
+    margin: 0 auto;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.card-box .heart-top {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 1.5em;
+}
+
+.card-box h2 {
+    font-size: 2.5em;
+    margin-bottom: 20px;
+}
+
+.card-box p {
+    font-size: 1.3em;
+    line-height: 1.6em;
+}
+
+.card-box .end-love {
+    margin-top: 20px;
+    font-size: 1.5em;
+    color: #ff6f91;
+}
+
+/* Highlights */
+.highlight {
+    color: #ff6f91;
+    font-weight: bold;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+/* Section 1 card tweaks */
+.section1 .card-box {
+    position: relative;
+    background: #fff0f5;       /* light pink card */
+    border-radius: 25px;
+    padding: 60px 50px;
+    max-width: 900px;
+    margin: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    text-align: center;
+}
+
+.visible-heading {
+    font-size: 3em;
+    font-weight: 700;
+    color: #ff3f6f;            /* darker pink for contrast */
+}
